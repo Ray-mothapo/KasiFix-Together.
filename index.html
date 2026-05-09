@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>KasiFix | Community Reporting Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#00e676;
+    --primary-dark:#00c853;
+    --secondary:#ff9800;
+    --dark:#071739;
+    --dark2:#0e2a5c;
+    --light:#f4f7fb;
+    --white:#ffffff;
+    --danger:#ff5252;
+    --warning:#ffc107;
+    --shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--light);
+    color:#222;
+    overflow-x:hidden;
+}
+
+section{
+    padding:100px 8%;
+}
+
+/* NAVIGATION */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 8%;
+    background:rgba(7,23,57,0.96);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    box-shadow:var(--shadow);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:800;
+    color:var(--primary);
+}
+
+.logo span{
+    color:var(--secondary);
+}
+
+nav ul{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:var(--primary);
+}
+
+.nav-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    border:none;
+    padding:12px 24px;
+    border-radius:40px;
+    cursor:pointer;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.login-btn{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+}
+
+.signup-btn{
+    background:var(--primary);
+    color:var(--dark);
+}
+
+.btn:hover,
+.hero-btn:hover,
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:120px 8%;
+    background:
+    linear-gradient(rgba(7,23,57,0.88),rgba(7,23,57,0.88)),
+    url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero h1{
+    font-size:74px;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:40px;
+    color:#d9e3f0;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-btn{
+    padding:16px 34px;
+    border:none;
+    border-radius:40px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.primary-btn{
+    background:var(--primary);
+    color:var(--dark);
+}
+
+.secondary-btn{
+    background:var(--secondary);
+    color:white;
+}
+
+/* COMMON */
+
+.section-title{
+    text-align:center;
+    font-size:48px;
+    color:var(--dark);
+    margin-bottom:20px;
+}
+
+.section-subtitle{
+    text-align:center;
+    max-width:850px;
+    margin:auto;
+    margin-bottom:60px;
+    line-height:1.8;
+    color:#666;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.stat-card{
+    padding:40px;
+    text-align:center;
+    border-top:5px solid var(--primary);
+}
+
+.stat-card h2{
+    font-size:52px;
+    color:var(--dark);
+}
+
+.stat-card p{
+    margin-top:10px;
+    color:#666;
+}
+
+/* ABOUT */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.about-card{
+    padding:40px;
+}
+
+.about-card h3{
+    margin-bottom:20px;
+    color:var(--dark);
+}
+
+.about-card p{
+    line-height:1.9;
+    color:#555;
+}
+
+/* CATEGORIES */
+
+.categories{
+    background:white;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.category-card{
+    padding:40px 25px;
+    text-align:center;
+    background:linear-gradient(135deg,var(--dark),var(--dark2));
+    color:white;
+    border-radius:24px;
+    transition:0.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-10px);
+}
+
+.category-icon{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.category-card h3{
+    margin-bottom:15px;
+}
+
+.category-card p{
+    line-height:1.8;
+    color:#d9e3f0;
+}
+
+/* STEPS */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.step-card{
+    padding:40px;
+    text-align:center;
+}
+
+.step-number{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:var(--primary);
+    color:var(--dark);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:800;
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.step-card p{
+    margin-top:15px;
+    color:#666;
+    line-height:1.8;
+}
+
+/* REPORT */
+
+.report{
+    background:linear-gradient(135deg,var(--dark),var(--dark2));
+}
+
+.report-container{
+    background:white;
+    padding:55px;
+    border-radius:30px;
+    max-width:950px;
+    margin:auto;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.full{
+    grid-column:1/3;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    outline:none;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    height:130px;
+}
+
+.submit-btn{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    background:var(--primary);
+    color:var(--dark);
+    font-size:18px;
+    font-weight:700;
+    padding:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* MAP */
+
+.map-container{
+    height:500px;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.map-container iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* DASHBOARD */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.dashboard-card{
+    padding:40px;
+}
+
+.dashboard-card h3{
+    margin-bottom:20px;
+    color:var(--dark);
+}
+
+.dashboard-card ul{
+    margin-left:18px;
+    line-height:2;
+    color:#555;
+}
+
+/* STORIES */
+
+.story-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.story-card{
+    padding:40px;
+}
+
+.story-card p{
+    line-height:1.8;
+    color:#555;
+}
+
+.story-card h4{
+    margin-top:20px;
+    color:var(--dark);
+}
+
+/* CONTACT */
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.contact-card{
+    padding:40px;
+}
+
+.contact-card h3{
+    margin-bottom:20px;
+    color:var(--dark);
+}
+
+.contact-card p{
+    line-height:2;
+    color:#555;
+}
+
+/* FOOTER */
+
+footer{
+    background:#041126;
+    color:white;
+    padding:70px 8% 30px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-grid h3{
+    margin-bottom:20px;
+    color:var(--primary);
+}
+
+.footer-grid p,
+.footer-grid a{
+    color:#d9e3f0;
+    text-decoration:none;
+    line-height:2;
+}
+
+.footer-bottom{
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    text-align:center;
+}
+
+/* AUTH MODALS */
+
+.auth-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.75);
+    backdrop-filter:blur(5px);
+    z-index:99999;
+}
+
+.auth-box{
+    width:90%;
+    max-width:500px;
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    position:relative;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.auth-box h2{
+    font-size:34px;
+    color:var(--dark);
+    margin-bottom:10px;
+}
+
+.auth-box p{
+    color:#666;
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:25px;
+    font-size:35px;
+    cursor:pointer;
+    color:#777;
+}
+
+.close-btn:hover{
+    color:var(--danger);
+}
+
+.auth-group{
+    margin-bottom:20px;
+}
+
+.auth-btn{
+    width:100%;
+    padding:17px;
+    border:none;
+    border-radius:14px;
+    background:var(--primary);
+    color:var(--dark);
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.switch-auth{
+    text-align:center;
+    margin-top:20px;
+}
+
+.switch-auth span{
+    color:var(--primary-dark);
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    top:100px;
+    right:20px;
+    background:var(--primary);
+    color:var(--dark);
+    padding:18px 24px;
+    border-radius:12px;
+    font-weight:700;
+    display:none;
+    z-index:9999;
+    box-shadow:var(--shadow);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:1/2;
+    }
+
+    .report-container{
+        padding:35px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<!-- LOGIN MODAL -->
+
+<div class="auth-modal" id="loginModal">
+
+<div class="auth-box">
+
+<span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+
+<h2>Welcome Back 👋</h2>
+
+<p>
+Login to access your dashboard and track community reports.
+</p>
+
+<form id="loginForm">
+
+<div class="auth-group">
+<label>Email Address</label>
+<input type="email" id="loginEmail" required>
+</div>
+
+<div class="auth-group">
+<label>Password</label>
+<input type="password" id="loginPassword" required>
+</div>
+
+<button type="submit" class="auth-btn">
+Login
+</button>
+
+</form>
+
+<div class="switch-auth">
+Don't have an account?
+<span onclick="switchToSignup()">Create Account</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- SIGNUP MODAL -->
+
+<div class="auth-modal" id="signupModal">
+
+<div class="auth-box">
+
+<span class="close-btn" onclick="closeModal('signupModal')">&times;</span>
+
+<h2>Create Account 🚀</h2>
+
+<p>
+Join the KasiFix community and help improve your area.
+</p>
+
+<form id="signupForm">
+
+<div class="auth-group">
+<label>Full Name</label>
+<input type="text" id="signupName" required>
+</div>
+
+<div class="auth-group">
+<label>Email Address</label>
+<input type="email" id="signupEmail" required>
+</div>
+
+<div class="auth-group">
+<label>Password</label>
+<input type="password" id="signupPassword" required>
+</div>
+
+<div class="auth-group">
+<label>Select Role</label>
+
+<select id="signupRole" required>
+<option value="">Choose Role</option>
+<option>Resident</option>
+<option>Community Volunteer</option>
+<option>NGO Representative</option>
+<option>Municipal Worker</option>
+</select>
+
+</div>
+
+<button type="submit" class="auth-btn">
+Create Account
+</button>
+
+</form>
+
+<div class="switch-auth">
+Already have an account?
+<span onclick="switchToLogin()">Login</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">Kasi<span>Fix</span></div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#categories">Categories</a></li>
+<li><a href="#report">Report</a></li>
+<li><a href="#dashboard">Dashboard</a></li>
+<li><a href="#stories">Stories</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="nav-buttons">
+<button class="btn login-btn">Login</button>
+<button class="btn signup-btn">Sign Up</button>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Fix Our <span>Kasi</span> Together</h1>
+
+<p>
+KasiFix helps residents report potholes, water leaks,
+broken streetlights, sewage spills, illegal dumping,
+and community safety issues directly from their phones or computers.
+</p>
+
+<div class="hero-buttons">
+
+<button class="hero-btn primary-btn" onclick="scrollToSection('report')">
+Report an Issue
+</button>
+
+<button class="hero-btn secondary-btn" onclick="scrollToSection('map')">
+View Community Map
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section>
+
+<h2 class="section-title">Community Impact</h2>
+
+<p class="section-subtitle">
+Real-time statistics showing how residents are improving local communities.
+</p>
+
+<div class="stats">
+
+<div class="stat-card card">
+<h2 id="reports">0</h2>
+<p>Total Issues Reported</p>
+</div>
+
+<div class="stat-card card">
+<h2 id="resolved">0</h2>
+<p>Issues Successfully Resolved</p>
+</div>
+
+<div class="stat-card card">
+<h2 id="volunteers">0</h2>
+<p>Community Volunteers</p>
+</div>
+
+<div class="stat-card card">
+<h2 id="areas">0</h2>
+<p>Active Areas</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">About KasiFix</h2>
+
+<p class="section-subtitle">
+A community-driven platform connecting residents,
+municipalities, volunteers, and NGOs.
+</p>
+
+<div class="about-grid">
+
+<div class="about-card card">
+
+<h3>Our Mission</h3>
+
+<p>
+To empower communities by providing a digital platform
+where residents can quickly report infrastructure and safety issues,
+track progress publicly, and encourage accountability.
+</p>
+
+</div>
+
+<div class="about-card card">
+
+<h3>Why It Matters</h3>
+
+<p>
+Communities face daily challenges including potholes,
+water leaks, sewage spills, illegal dumping,
+and poor street lighting.
+KasiFix helps improve transparency and faster service delivery.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+<h2 class="section-title">Issue Categories</h2>
+
+<p class="section-subtitle">
+Residents can report different community problems using these categories.
+</p>
+
+<div class="category-grid">
+
+<div class="category-card">
+<div class="category-icon">🛣️</div>
+<h3>Potholes</h3>
+<p>Report dangerous road damage affecting drivers and pedestrians.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">💧</div>
+<h3>Water Leaks</h3>
+<p>Help reduce water waste by reporting leaking pipes.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">🚽</div>
+<h3>Sewage Spills</h3>
+<p>Flag sanitation emergencies threatening community health.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">💡</div>
+<h3>Streetlights</h3>
+<p>Improve public safety by reporting broken lights.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">🗑️</div>
+<h3>Illegal Dumping</h3>
+<p>Help keep neighborhoods clean and healthy.</p>
+</div>
+
+<div class="category-card">
+<div class="category-icon">🚨</div>
+<h3>Crime Hotspots</h3>
+<p>Highlight dangerous areas needing urgent attention.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section>
+
+<h2 class="section-title">How KasiFix Works</h2>
+
+<p class="section-subtitle">
+KasiFix simplifies issue reporting into three easy steps.
+</p>
+
+<div class="steps">
+
+<div class="step-card card">
+
+<div class="step-number">1</div>
+
+<h3>Submit Report</h3>
+
+<p>
+Upload images, add a description,
+and share your GPS location.
+</p>
+
+</div>
+
+<div class="step-card card">
+
+<div class="step-number">2</div>
+
+<h3>Community Verification</h3>
+
+<p>
+Residents can verify problems,
+comment updates, and vote on urgent issues.
+</p>
+
+</div>
+
+<div class="step-card card">
+
+<div class="step-number">3</div>
+
+<h3>Track Resolution</h3>
+
+<p>
+Municipal workers and volunteers update issue progress publicly.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REPORT -->
+
+<section class="report" id="report">
+
+<div class="report-container">
+
+<h2 class="section-title">Report Community Issues</h2>
+
+<p class="section-subtitle">
+Provide detailed information so authorities and volunteers can respond faster.
+</p>
+
+<form id="issueForm">
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="form-group">
+
+<label>Issue Category</label>
+
+<select id="category" required>
+<option value="">Select Category</option>
+<option>Pothole</option>
+<option>Water Leak</option>
+<option>Sewage Spill</option>
+<option>Broken Streetlight</option>
+<option>Illegal Dumping</option>
+<option>Crime Hotspot</option>
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Urgency Level</label>
+
+<select id="urgency" required>
+<option value="">Select Urgency</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+
+</div>
+
+<div class="form-group full">
+<label>Issue Description</label>
+<textarea id="description" required></textarea>
+</div>
+
+<div class="form-group full">
+<label>Upload Photo</label>
+<input type="file" accept="image/*">
+</div>
+
+<div class="form-group full">
+<label>GPS Location</label>
+<input type="text" id="location" readonly>
+</div>
+
+<div class="form-group full">
+
+<button type="submit" class="submit-btn">
+Submit Report
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- MAP -->
+
+<section id="map">
+
+<h2 class="section-title">Live Community Map</h2>
+
+<p class="section-subtitle">
+Track community issues across different areas.
+</p>
+
+<div class="map-container">
+
+<iframe
+src="https://maps.google.com/maps?q=pretoria&t=&z=12&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+<h2 class="section-title">Dashboard Features</h2>
+
+<p class="section-subtitle">
+Different dashboards support residents, NGOs, volunteers, and municipalities.
+</p>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card card">
+
+<h3>Resident Dashboard</h3>
+
+<ul>
+<li>Track submitted reports</li>
+<li>Receive notifications</li>
+<li>Monitor issue progress</li>
+<li>Vote on community issues</li>
+<li>Save important locations</li>
+</ul>
+
+</div>
+
+<div class="dashboard-card card">
+
+<h3>Municipality Dashboard</h3>
+
+<ul>
+<li>View reports by area</li>
+<li>Assign maintenance teams</li>
+<li>Update issue status</li>
+<li>Export infrastructure reports</li>
+<li>Monitor complaints</li>
+</ul>
+
+</div>
+
+<div class="dashboard-card card">
+
+<h3>Volunteer & NGO Dashboard</h3>
+
+<ul>
+<li>Coordinate cleanup campaigns</li>
+<li>Manage volunteers</li>
+<li>Identify urgent areas</li>
+<li>Organize awareness drives</li>
+<li>Track local projects</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STORIES -->
+
+<section id="stories">
+
+<h2 class="section-title">Success Stories</h2>
+
+<p class="section-subtitle">
+Real examples showing how digital reporting improves communities.
+</p>
+
+<div class="story-grid">
+
+<div class="story-card card">
+
+<p>
+Residents reported multiple broken streetlights using KasiFix.
+Within one week,
+municipal workers repaired the affected lights.
+</p>
+
+<h4>— Local Community</h4>
+
+</div>
+
+<div class="story-card card">
+
+<p>
+A major sewage spill near schools was resolved after residents
+verified and voted on the issue.
+</p>
+
+<h4>— Community Activists</h4>
+
+</div>
+
+<div class="story-card card">
+
+<p>
+Volunteers organized a successful cleanup campaign after illegal dumping
+reports increased near residential areas.
+</p>
+
+<h4>— NGO Volunteers</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">Contact KasiFix</h2>
+
+<p class="section-subtitle">
+Need support or partnership information?
+Reach out to the KasiFix team.
+</p>
+
+<div class="contact-grid">
+
+<div class="contact-card card">
+
+<h3>General Support</h3>
+
+<p>
+Email: support@kasifix.co.za<br>
+Phone: +27 12 000 0000<br>
+Hours: Monday - Friday (08:00 - 17:00)
+</p>
+
+</div>
+
+<div class="contact-card card">
+
+<h3>Partnerships</h3>
+
+<p>
+We collaborate with municipalities,
+NGOs,
+community leaders,
+and civic organizations.
+</p>
+
+</div>
+
+<div class="contact-card card">
+
+<h3>Head Office</h3>
+
+<p>
+Pretoria,<br>
+Gauteng,<br>
+South Africa.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>KasiFix</h3>
+
+<p>
+Building stronger communities through transparent reporting and civic action.
+</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<p><a href="#home">Home</a></p>
+<p><a href="#report">Report Issue</a></p>
+<p><a href="#dashboard">Dashboard</a></p>
+<p><a href="#contact">Contact</a></p>
+
+</div>
+
+<div>
+
+<h3>Emergency Numbers</h3>
+
+<p>
+Police: 10111<br>
+Ambulance: 10177<br>
+Fire Services: 112
+</p>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 KasiFix. All Rights Reserved.
+</div>
+
+</footer>
+
+<script>
+
+/* COUNTERS */
+
+function animateCounter(id,target){
+
+let element=document.getElementById(id);
+let count=0;
+
+let interval=setInterval(()=>{
+
+count += Math.ceil(target/100);
+
+if(count >= target){
+count = target;
+clearInterval(interval);
+}
+
+element.innerText = count.toLocaleString();
+
+},20);
+
+}
+
+animateCounter('reports',2340);
+animateCounter('resolved',1120);
+animateCounter('volunteers',450);
+animateCounter('areas',28);
+
+/* SCROLL */
+
+function scrollToSection(id){
+
+document.getElementById(id)
+.scrollIntoView({behavior:'smooth'});
+
+}
+
+/* GEOLOCATION */
+
+const locationInput = document.getElementById('location');
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+const lat = position.coords.latitude.toFixed(5);
+const lon = position.coords.longitude.toFixed(5);
+
+locationInput.value = `Latitude: ${lat}, Longitude: ${lon}`;
+
+},function(){
+
+locationInput.value = 'Location permission denied.';
+
+});
+
+}else{
+
+locationInput.value = 'Geolocation not supported.';
+
+}
+
+/* TOAST */
+
+function showToast(message){
+
+const toast=document.getElementById('toast');
+
+toast.innerHTML=message;
+toast.style.display='block';
+
+setTimeout(()=>{
+
+toast.style.display='none';
+
+},3000);
+
+}
+
+/* REPORT FORM */
+
+document.getElementById('issueForm')
+.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+showToast("✅ Report submitted successfully!");
+
+this.reset();
+
+locationInput.value='';
+
+});
+
+/* MODALS */
+
+function openModal(id){
+
+document.getElementById(id).style.display="flex";
+
+}
+
+function closeModal(id){
+
+document.getElementById(id).style.display="none";
+
+}
+
+function switchToSignup(){
+
+closeModal("loginModal");
+openModal("signupModal");
+
+}
+
+function switchToLogin(){
+
+closeModal("signupModal");
+openModal("loginModal");
+
+}
+
+/* CLOSE OUTSIDE */
+
+window.onclick=function(event){
+
+const loginModal=document.getElementById("loginModal");
+const signupModal=document.getElementById("signupModal");
+
+if(event.target===loginModal){
+
+closeModal("loginModal");
+
+}
+
+if(event.target===signupModal){
+
+closeModal("signupModal");
+
+}
+
+}
+
+/* LOGIN */
+
+document.getElementById("loginForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let email=document.getElementById("loginEmail").value;
+let password=document.getElementById("loginPassword").value;
+
+if(email==="" || password===""){
+
+alert("Please complete login fields.");
+return;
+
+}
+
+showToast("✅ Login Successful!");
+
+closeModal("loginModal");
+
+this.reset();
+
+});
+
+/* SIGNUP */
+
+document.getElementById("signupForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("signupName").value;
+let email=document.getElementById("signupEmail").value;
+let password=document.getElementById("signupPassword").value;
+let role=document.getElementById("signupRole").value;
+
+if(name==="" || email==="" || password==="" || role===""){
+
+alert("Please complete signup fields.");
+return;
+
+}
+
+showToast("🎉 Account Created Successfully!");
+
+closeModal("signupModal");
+
+this.reset();
+
+});
+
+/* BUTTON CONNECTIONS */
+
+document.querySelector(".login-btn")
+.addEventListener("click",function(){
+
+openModal("loginModal");
+
+});
+
+document.querySelector(".signup-btn")
+.addEventListener("click",function(){
+
+openModal("signupModal");
+
+});
+
+</script>
+</body>
+</html>
